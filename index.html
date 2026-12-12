@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis Pengantar Ilmu Komunikasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: satu kolom fokus untuk soal, panel navigasi nomor di samping pada layar lebar. */
+:root{
+  --bg:#EDF1F7; --surface:#FFFFFF; --surface2:#F5F7FB; --ink:#0F1B33; --muted:#5A6781; --line:#D9E0EC;
+  --accent:#FF5C39; --accent-ink:#FFFFFF; --teal:#0E9F8E; --gold:#E8A800; --bad:#D6334A; --good:#12906F;
+  --ring-bg:#E3E9F3; --shadow:0 10px 30px rgba(15,27,51,.08);
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1222; --surface:#141E36; --surface2:#1B2745; --ink:#EAF0FF; --muted:#9DABC9; --line:#2A3858;
+    --accent:#FF7452; --accent-ink:#1A0D08; --teal:#2CC5B2; --gold:#F5C242; --bad:#FF6B81; --good:#38C79E;
+    --ring-bg:#26345A; --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1222; --surface:#141E36; --surface2:#1B2745; --ink:#EAF0FF; --muted:#9DABC9; --line:#2A3858;
+  --accent:#FF7452; --accent-ink:#1A0D08; --teal:#2CC5B2; --gold:#F5C242; --bad:#FF6B81; --good:#38C79E;
+  --ring-bg:#26345A; --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;min-height:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1020px;margin:0 auto;padding:20px 16px 60px}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--surface2);border:1.5px solid var(--line);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.big{padding:16px 30px;font-size:1.1rem;border-radius:14px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.96)}50%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(var(--r,0deg))}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,51,74,.5)}50%{box-shadow:0 0 0 10px rgba(214,51,74,0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ LAYAR MULAI ============ -->
+<style>
+.hero{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:36px 28px;box-shadow:var(--shadow);overflow:hidden;animation:rise .6s both}
+.hero .eyebrow{font-weight:700;color:var(--teal);letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:8px 0 10px;font-weight:800}
+.hero p.lead{max-width:56ch;color:var(--muted);margin:0 0 22px}
+.sym{position:absolute;font-size:2.4rem;opacity:.9;animation:floaty 5s ease-in-out infinite;user-select:none}
+.sym.a{right:6%;top:10%;--r:-8deg}.sym.b{right:18%;top:52%;font-size:1.8rem;animation-delay:-1.5s;--r:6deg}
+.sym.c{right:4%;bottom:8%;font-size:2.8rem;animation-delay:-3s;--r:10deg}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 24px;padding:0;list-style:none}
+.rules li{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start;animation:rise .6s both}
+.rules li:nth-child(2){animation-delay:.08s}.rules li:nth-child(3){animation-delay:.16s}.rules li:nth-child(4){animation-delay:.24s}
+.rules .ic{font-size:1.6rem;line-height:1}
+.rules b{display:block;font-size:.98rem}.rules span{color:var(--muted);font-size:.9rem}
+.field{display:flex;flex-direction:column;gap:6px;max-width:420px;margin-bottom:18px}
+.field label{font-weight:700;font-size:.9rem}
+.field input{padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:99px;background:var(--surface2);border:1.5px solid var(--line);font-size:.88rem;font-weight:600}
+.dosen{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:.92rem;margin:0 0 20px;padding:8px 14px;border-radius:99px;background:var(--surface2);border:1.5px solid var(--line)}
+.dosen b{font-family:var(--display)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:640px;margin-bottom:6px}
+.fields .field{max-width:none;margin-bottom:0}
+.hint{font-size:.84rem;color:var(--muted);margin:0 0 18px;max-width:640px}
+.note{border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:.9rem;font-weight:600;border:1.5px solid var(--line);background:var(--surface2);max-width:640px}
+.note.warn{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surface))}
+.note.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.send{margin-top:16px;border-radius:12px;padding:10px 14px;font-weight:600;font-size:.92rem;border:1.5px solid var(--line);background:var(--surface2)}
+.send.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.send.err{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.send .btn{margin-top:8px;padding:8px 14px}
+.rk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.rk-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.rk-tools input{flex:1;min-width:180px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit}
+.tw{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px}
+table.rk{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+table.rk th,table.rk td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+table.rk th{background:var(--surface2);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+table.rk td.n{text-align:right}
+table.rk tr.none td{color:var(--muted);font-style:italic}
+.hint.bad{color:var(--bad);font-weight:700}.hint.good{color:var(--good);font-weight:700}
+#nama[readonly]{opacity:.85;cursor:not-allowed}
+table.rk tr.dup td:nth-child(2){color:var(--bad);font-weight:700}
+.resume{background:color-mix(in srgb,var(--gold) 18%,var(--surface));border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+</style>
+<section id="start">
+  <div class="hero">
+    <span class="sym a" aria-hidden="true">💬</span><span class="sym b" aria-hidden="true">⏱</span><span class="sym c" aria-hidden="true">🏆</span>
+    <div class="eyebrow">Pengantar Ilmu Komunikasi · UNDIRA</div>
+    <h1>Kuis Empat Konsep Dasar Komunikasi</h1>
+    <p class="lead">Dari pesan, hubungan, dan tujuan, sampai koordinasi dalam organisasi. Kerjakan semua soal sebelum waktu habis.</p>
+    <div class="dosen"><span aria-hidden="true">🎓</span><span>Dosen pengampu: <b>Muhammad Rosyid, M.I.Kom</b></span></div>
+    <ul class="rules">
+      <li><span class="ic">📝</span><div><b>40 soal</b><span>Pilihan ganda, 4 opsi, urutan diacak. Jawaban langsung hijau jika benar, merah jika salah.</span></div></li>
+      <li><span class="ic">⏱</span><div><b>45 menit</b><span>Waktu terus berjalan mundur, juga saat halaman dimuat ulang.</span></div></li>
+      <li><span class="ic">🔒</span><div><b>Ditutup otomatis</b><span>Saat waktu habis, kuis terkunci dan jawaban yang ada dinilai.</span></div></li>
+      <li><span class="ic">⭐</span><div><b>Nilai 10 sampai 100</b><span>Semua salah atau kosong bernilai 10. Semua benar bernilai 100. Hasil terkirim otomatis ke dosen.</span></div></li>
+    </ul>
+    <div class="topics" id="topicChips"></div>
+    <div id="resumeBox" class="resume" hidden></div>
+    <div id="dbNote" class="note" hidden></div>
+    <div class="fields">
+      <div class="field"><label for="nama">Nama lengkap</label><input id="nama" type="text" maxlength="60" autocomplete="name" placeholder="Terisi otomatis dari NIM" readonly required></div>
+      <div class="field"><label for="nim">NIM</label><input id="nim" type="text" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="Nomor Induk Mahasiswa" required></div>
+    </div>
+    <p class="hint">Ketik NIM Anda. Nama terisi otomatis dari daftar kelas. Periksa dulu, karena tidak bisa diubah setelah kuis dimulai.</p>
+    <p class="hint" id="nimMsg" hidden></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary big" id="btnStart" type="button" disabled>Mulai kuis ▶</button><button class="btn big" id="btnRekap" type="button" hidden>📊 Rekap dosen</button></div>
+  </div>
+</section>
+
+<!-- ============ LAYAR KUIS ============ -->
+<style>
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:10px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+.timer{display:flex;align-items:center;gap:12px}
+.ring{position:relative;width:58px;height:58px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.ring .bg{stroke:var(--ring-bg)}
+.ring .fg{stroke:var(--teal);transition:stroke .4s}
+.ring .ico{position:absolute;inset:0;display:grid;place-items:center;font-size:1.2rem}
+.tt{font-family:var(--display);font-weight:800;font-size:1.7rem;font-variant-numeric:tabular-nums;line-height:1}
+.tl{font-size:.78rem;color:var(--muted);font-weight:600}
+.timer.warn .fg{stroke:var(--gold)}.timer.warn .tt{color:var(--gold)}
+.timer.crit .fg{stroke:var(--bad)}.timer.crit .tt{color:var(--bad)}.timer.crit .ring{border-radius:50%;animation:pulse 1s infinite}
+.prog{flex:1;min-width:0}
+.prog .row{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+.bar{height:10px;border-radius:99px;background:var(--ring-bg);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--accent));border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.layout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media(min-width:900px){.layout{grid-template-columns:1fr 280px}}
+.qcard{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.qcard.enter{animation:rise .4s both}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.badge{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:99px;color:#fff}
+.qno{font-weight:700;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.qtext{font-size:1.2rem;font-weight:600;line-height:1.5;margin:0 0 18px;max-width:62ch}
+.opts{display:flex;flex-direction:column;gap:10px;padding:0;margin:0;list-style:none}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:13px 14px;transition:transform .15s,border-color .15s,background .15s}
+.opt:hover{transform:translateX(4px);border-color:var(--teal)}
+.opt .k{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--surface);border:1.5px solid var(--line);transition:all .15s}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));animation:pop .3s}
+.opt.sel .k{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opt .t{flex:1}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--surface));cursor:default;transform:none}
+.opt.right .k{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--surface));cursor:default;transform:none}
+.opt.wrong .k{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.dim{opacity:.55;cursor:default;transform:none}
+.opt.locked:hover{transform:none;border-color:inherit}
+.opt.dim:hover{border-color:var(--line)}
+.opt.right.fresh{animation:pop .45s}
+.opt.wrong.fresh{animation:shake .45s}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.95rem;border:1.5px solid var(--line);animation:rise .3s both}
+.fb.ok{background:color-mix(in srgb,var(--good) 14%,var(--surface));border-color:var(--good)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,var(--surface));border-color:var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:20px}
+.actions .grp{display:flex;gap:10px;flex-wrap:wrap}
+.btn.flag.on{background:color-mix(in srgb,var(--gold) 25%,var(--surface));border-color:var(--gold)}
+.side{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+@media(min-width:900px){.side{position:sticky;top:96px}}
+.side h3{font-size:1.05rem;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,1fr)}}
+.nb{aspect-ratio:1;border-radius:9px;border:1.5px solid var(--line);background:var(--surface2);font-weight:700;font-size:.82rem;padding:0;position:relative;font-variant-numeric:tabular-nums;transition:transform .12s}
+.nb:hover{transform:scale(1.1)}
+.nb.ans{background:var(--teal);color:#fff;border-color:var(--teal)}
+.nb.cur{outline:3px solid var(--accent);outline-offset:1px}
+.nb.fl::after{content:"⚑";position:absolute;top:-6px;right:-3px;font-size:.78rem;color:var(--gold)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:.78rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--surface2);border:1.5px solid var(--line)}
+.legend .l1::before{background:var(--teal);border-color:var(--teal)}
+.side .btn{width:100%;margin-top:14px}
+</style>
+<section id="quiz" hidden>
+  <div class="topbar">
+    <div class="timer" id="timer">
+      <div class="ring"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" id="ringFg" cx="30" cy="30" r="26" stroke-dasharray="163.36" stroke-dashoffset="0"/></svg><div class="ico" aria-hidden="true">⏱</div></div>
+      <div><div class="tt" id="tt" role="timer" aria-live="off">45:00</div><div class="tl">sisa waktu</div></div>
+    </div>
+    <div class="prog">
+      <div class="row"><span id="progTxt">0 dari 40 terjawab</span><span id="qLabel"></span></div>
+      <div class="bar"><i id="progBar"></i></div>
+    </div>
+  </div>
+  <div class="layout">
+    <article class="qcard" id="qcard" aria-live="polite">
+      <div class="qhead"><span class="badge" id="qBadge"></span><span class="qno" id="qNo"></span></div>
+      <p class="qtext" id="qText"></p>
+      <ul class="opts" id="opts"></ul>
+      <div class="fb" id="fb" hidden></div>
+      <div class="actions">
+        <div class="grp">
+          <button class="btn" id="btnPrev" type="button">◀ Sebelumnya</button>
+          <button class="btn flag" id="btnFlag" type="button">⚑ Ragu-ragu</button>
+        </div>
+        <button class="btn primary" id="btnNext" type="button">Berikutnya ▶</button>
+      </div>
+    </article>
+    <aside class="side">
+      <h3>Navigasi soal</h3>
+      <div class="grid" id="navGrid"></div>
+      <div class="legend"><span class="l1">Terjawab</span><span>Belum</span><span>⚑ Ragu-ragu</span></div>
+      <button class="btn primary" id="btnFinish" type="button">Selesaikan kuis ✓</button>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ DIALOG KONFIRMASI ============ -->
+<style>
+.ov{position:fixed;inset:0;background:rgba(8,14,28,.6);display:grid;place-items:center;padding:16px;z-index:50;animation:rise .2s both}
+.dlg{background:var(--surface);border-radius:20px;padding:26px;max-width:440px;width:100%;box-shadow:var(--shadow);border:1.5px solid var(--line)}
+.dlg h3{font-size:1.4rem;margin-bottom:8px}.dlg p{color:var(--muted);margin:0 0 18px}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+</style>
+<div class="ov" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="dlg">
+    <h3 id="cTitle">Selesaikan kuis sekarang?</h3>
+    <p id="cMsg"></p>
+    <div class="row"><button class="btn" id="cNo" type="button">Kembali mengerjakan</button><button class="btn primary" id="cYes" type="button">Ya, selesaikan</button></div>
+  </div>
+</div>
+
+<!-- ============ LAYAR HASIL ============ -->
+<style>
+.rcard{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:30px 24px;box-shadow:var(--shadow);animation:rise .5s both}
+.closed{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--bad) 14%,var(--surface));border:1.5px solid var(--bad);color:var(--ink);border-radius:14px;padding:12px 16px;margin-bottom:20px;font-weight:600;animation:shake .5s}
+.rtop{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+@media(min-width:760px){.rtop{grid-template-columns:240px 1fr}}
+.sring{position:relative;width:220px;height:220px;margin:0 auto}
+.sring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.sring circle{fill:none;stroke-width:14;stroke-linecap:round}
+.sring .bg{stroke:var(--ring-bg)}.sring .fg{stroke:var(--accent);transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.sring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.sring .num b{font-family:var(--display);font-size:4.2rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.sring .num span{color:var(--muted);font-weight:700;font-size:.85rem}
+.rname{color:var(--muted);font-weight:600;margin-bottom:4px}
+.verdict{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.stat{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:12px;animation:rise .5s both}
+.stat:nth-child(2){animation-delay:.07s}.stat:nth-child(3){animation-delay:.14s}.stat:nth-child(4){animation-delay:.21s}
+.stat b{display:block;font-family:var(--display);font-size:1.7rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted);font-weight:600}
+.stat.g b{color:var(--good)}.stat.r b{color:var(--bad)}
+.formula{margin:14px 0 0;font-size:.85rem;color:var(--muted)}
+.sect{margin-top:28px}.sect h3{font-size:1.25rem;margin-bottom:12px}
+.tb{display:grid;gap:10px}
+.tb .r{display:grid;grid-template-columns:minmax(140px,220px) 1fr 52px;gap:12px;align-items:center;font-weight:600;font-size:.92rem}
+@media(max-width:560px){.tb .r{grid-template-columns:1fr 52px}.tb .r .bar{grid-column:1/-1;order:3}}
+.tb .bar{height:12px}.tb .bar i{transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.tb .v{text-align:right;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters .btn{padding:8px 14px;font-size:.9rem}.filters .btn.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.rv{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:var(--surface);border-left-width:6px}
+.rv.ok{border-left-color:var(--good)}.rv.no{border-left-color:var(--bad)}.rv.bl{border-left-color:var(--gold)}
+.rv .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-size:.82rem;font-weight:700;color:var(--muted)}
+.rv .st{padding:2px 10px;border-radius:99px;color:#fff;font-size:.78rem}
+.rv.ok .st{background:var(--good)}.rv.no .st{background:var(--bad)}.rv.bl .st{background:var(--gold);color:#222}
+.rv p{margin:0 0 8px;font-weight:600}
+.rv ul{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:4px;font-size:.95rem}
+.rv li{padding:6px 10px;border-radius:9px;background:var(--surface2)}
+.rv li.c{background:color-mix(in srgb,var(--good) 18%,var(--surface));font-weight:700}
+.rv li.w{background:color-mix(in srgb,var(--bad) 18%,var(--surface));text-decoration:line-through}
+.rv .ex{font-size:.92rem;color:var(--muted)}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+</style>
+<section id="result" hidden>
+  <div class="rcard">
+    <div class="closed" id="closedBanner" hidden><span aria-hidden="true">🔒</span><span>Waktu habis. Kuis ditutup otomatis dan jawaban yang sudah terisi langsung dinilai.</span></div>
+    <div class="rtop">
+      <div class="sring" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="bigFg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+        <div class="num"><b id="nilai">0</b><span>dari 100</span></div>
+      </div>
+      <div>
+        <div class="rname" id="rName"></div>
+        <h2 class="verdict" id="verdict"></h2>
+        <div class="stats">
+          <div class="stat g"><b id="sB">0</b><span>✓ Benar</span></div>
+          <div class="stat r"><b id="sS">0</b><span>✗ Salah</span></div>
+          <div class="stat"><b id="sK">0</b><span>○ Kosong</span></div>
+          <div class="stat"><b id="sW">0</b><span>⏱ Waktu</span></div>
+        </div>
+        <p class="formula">Dosen pengampu: Muhammad Rosyid, M.I.Kom · Pengantar Ilmu Komunikasi, UNDIRA<br>Nilai = 10 + (jumlah benar ÷ 40 × 90), dibulatkan. Kuis ini sudah ditutup.</p>
+        <div class="send" id="sendStatus" hidden></div>
+      </div>
+    </div>
+    <div class="sect"><button class="btn primary" id="btnMyPdf" type="button">⬇ Unduh hasil dan pembahasan (PDF)</button><p class="hint" id="myPdfMsg" style="margin:8px 0 0">PDF memuat nilai, skor per topik, jawaban Anda, kunci, dan pembahasan semua soal untuk bahan belajar.</p></div>
+    <div class="sect"><h3>Skor per topik</h3><div class="tb" id="topicBars"></div></div>
+    <div class="sect">
+      <h3>Pembahasan</h3>
+      <div class="filters" id="filters">
+        <button class="btn on" data-f="all" type="button">Semua</button>
+        <button class="btn" data-f="no" type="button">✗ Salah</button>
+        <button class="btn" data-f="bl" type="button">○ Kosong</button>
+        <button class="btn" data-f="ok" type="button">✓ Benar</button>
+      </div>
+      <div id="review"></div>
+    </div>
+    <div class="sect" id="againBox"><button class="btn" id="btnAgain" type="button">↻ Mulai percobaan baru</button></div>
+  </div>
+</section>
+<section id="rekap" hidden>
+  <div class="rcard">
+    <h2 class="verdict">📊 Rekap nilai kelas</h2>
+    <div class="rname">Dosen pengampu: Muhammad Rosyid, M.I.Kom · Pengantar Ilmu Komunikasi, UNDIRA</div>
+    <div class="rk-stats" id="rkStats"></div>
+    <div class="rk-tools">
+      <input id="rkKey" type="password" placeholder="Kata sandi dosen" autocomplete="current-password" aria-label="Kata sandi dosen" style="max-width:220px"><button class="btn primary" id="rkOpen" type="button">Buka</button>
+      <input id="rkSearch" type="search" placeholder="Cari nama atau NIM" aria-label="Cari nama atau NIM">
+      <button class="btn" id="rkReload" type="button">↻ Muat ulang</button>
+      <button class="btn primary" id="rkPdf" type="button" disabled>⬇ Unduh PDF</button>
+      <button class="btn" id="rkBack" type="button">◀ Kembali</button>
+    </div>
+    <div id="rkMsg" class="note" hidden></div>
+    <div class="tw"><table class="rk"><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Waktu</th><th>Nilai</th><th>Status</th></tr></thead><tbody id="rkBody"></tbody></table></div>
+  </div>
+</section>
+<canvas class="cf" id="cf" hidden></canvas>
+</div>
+
+<script>
+(function(){
+"use strict";
+var TOTAL_MIN=45, DUR=TOTAL_MIN*60*1000, KEY="kuis-pik-undira-v3";
+var TOP={
+  dasar:{n:"Konsep dasar",i:"💬",c:"#2B6CF0"},
+  p5:{n:"Prinsip komunikasi",i:"📜",c:"#8A4FE0"},
+  p6:{n:"Persepsi",i:"👁",c:"#0E9F8E"},
+  p10:{n:"Antarpribadi dan persuasif",i:"🤝",c:"#D9467A"},
+  p12:{n:"Komunikasi organisasi",i:"🏢",c:"#C47A00"}
+};
+/* Setiap soal: t=topik, q=pertanyaan, o=opsi (opsi pertama selalu yang benar, diacak saat kuis), e=pembahasan */
+/* Daftar kelas (dari absensi SISKA). NIM wajib ada di sini agar kuis bisa dimulai. */
+var ROSTER=[["211261157", "ADINDA SEKAR YANTORO"], ["211261139", "AIDO KURNIA BUDIANSYAH"], ["211261140", "AILA DESTIA FRIYANTI"], ["211261320", "ALIZAH ALFIYYAH"], ["211261319", "APRILIA NUR RAHMA KARMILA YUSUP"], ["211261158", "ASTIA KHUSWATUN KHASANAH"], ["211261336", "BIMA MAULANA ASIH"], ["211261306", "DAMAY FITRIA OKTADIRA"], ["211261135", "ESTIANA RORO MEITA WARSHYA SETIA PURNAMA"], ["211261137", "FATAR MUHAMMAD RIZKI"], ["211261154", "FAZIRA RAMADHANTI"], ["211261190", "FITRI YANI"], ["211261143", "GILANG ADI PUTRA SETIAWAN"], ["211261138", "IMAS NURHASANAH"], ["211261145", "LIA MARSHELINA"], ["211261331", "LISRA KRISTIAN DACHI"], ["211261133", "M ALGYAN HANAFIANTO S"], ["211261152", "MARGARETHA OY"], ["211261144", "MARIANA RUMAPEA"], ["211261151", "MUHAMAD VAIRUL AGAM"], ["211261131", "MUHAMMAD AZMI RIFQI"], ["211265001", "MUHAMMAD FAIRIZ HUMAIDI"], ["211261278", "NAESA PUTRI NUR ISWANDI"], ["211261141", "NASYWA KHAIRUNNISA"], ["211261147", "NAZWA ZARA ASSYURA"], ["211261345", "NENG NOPI"], ["211261150", "NEVA DEA ZAFIRAH"], ["211261153", "NIKITA YUWITA"], ["211261155", "NURINA RAMADHANI"], ["211261148", "PUTRI RAHAYU"], ["211261149", "RIDHOTUL ALIFA"], ["211261136", "RIHADATUL NUR AISI"], ["211261213", "RIRIS KOMISA"], ["211221073", "RIZKI HUBAIDILLAH"], ["211261280", "SALSABILA KARIMAH"], ["211261134", "SAYLA"], ["211261146", "SILVIA CHANDRA PUTRI"], ["211261156", "SITI FATMAWATI"], ["211261142", "SUCI SERLLYZAR"], ["211261279", "VIKTORIA BITA"], ["211261132", "WINDY"]];
+var RMAP={};ROSTER.forEach(function(r){RMAP[r[0]]=r[1]});
+var Q=[
+{t:"dasar",q:"Pada peta konsep empat konteks komunikasi manusia, kata kunci untuk komunikasi organisasi adalah …",o:["Koordinasi","Pesan","Hubungan","Tujuan bersama"],e:"Empat kata kunci: pesan (verbal dan nonverbal), hubungan (interpersonal), tujuan bersama (kelompok), dan koordinasi (organisasi)."},
+{t:"dasar",q:"Seorang mahasiswa berkata “Saya tidak marah”, tetapi nada suaranya tinggi dan wajahnya tegang. Kendala komunikasi yang paling tepat menggambarkan situasi ini adalah …",o:["Inkonsistensi antara kata dan ekspresi","Noise berupa gangguan jaringan","Kendala semantik karena istilah tidak dipahami","Selective listening"],e:"Inkonsistensi terjadi ketika kata bertentangan dengan ekspresi atau isyarat, sehingga penerima bingung memilih mana yang dipercaya."},
+{t:"dasar",q:"Dalam tugas kelompok beranggotakan lima orang, hanya dua orang yang benar-benar mengerjakan, sementara tiga lainnya mengandalkan teman. Kendala komunikasi kelompok ini disebut …",o:["Social loafing","Groupthink","Dominasi","Konflik kepentingan"],e:"Social loafing adalah berkurangnya usaha karena anggota mengandalkan anggota lain. Groupthink berbeda: tekanan untuk sepakat yang menekan kritik."},
+{t:"dasar",q:"Staf takut menyampaikan kritik kepada atasan karena perbedaan jabatan. Kendala komunikasi organisasi ini termasuk …",o:["Hierarki atau status","Distorsi","Information overload","Ego sektoral"],e:"Kendala hierarki atau status muncul ketika bawahan segan atau takut memberi kritik. Distorsi adalah informasi yang berubah saat diteruskan."},
+{t:"dasar",q:"Menurut Mulyana (2017) dalam slide, pesan nonverbal mencakup …",o:["Perilaku dan isyarat selain kata, seperti ekspresi, gestur, intonasi, dan jarak","Simbol bahasa yang disampaikan secara lisan maupun tertulis","Kata-kata yang disusun dalam kalimat resmi","Pesan yang disampaikan melalui media massa"],e:"Pesan verbal memakai simbol bahasa (lisan atau tulisan). Pesan nonverbal adalah perilaku dan isyarat selain kata."},
+{t:"dasar",q:"Seorang dosen pembimbing tetap menghargai pendapat mahasiswa dan mengakui nilai serta martabatnya, meski kedudukan mereka berbeda. Kualitas komunikasi interpersonal yang tampak di sini adalah …",o:["Kesetaraan","Empati","Keterbukaan","Sikap positif"],e:"Kesetaraan berarti mengakui nilai dan martabat lawan bicara sebagai pihak yang setara, meski berbeda kedudukan. Empati adalah memahami perasaan orang lain, dan keterbukaan adalah kemauan menyampaikan serta menerima informasi."},
+{t:"dasar",q:"Seseorang langsung menilai temannya sombong sebelum mengetahui fakta yang sebenarnya. Kendala komunikasi interpersonal ini disebut …",o:["Prasangka","Ketertutupan","Ketidakpercayaan","Kurang empati"],e:"Prasangka adalah menilai sebelum mengetahui fakta."},
+{t:"dasar",q:"Pada pola semua saluran (all-channel) dalam komunikasi kelompok …",o:["Setiap anggota dapat saling bertukar pesan","Semua pesan harus melewati satu pemimpin","Pesan hanya mengalir satu arah dari atas ke bawah","Anggota hanya berkomunikasi dengan orang di sebelahnya"],e:"Pola all-channel membuka pertukaran pesan antar semua anggota, sesuai ciri kelompok yang berinteraksi untuk tujuan bersama."},
+
+{t:"p5",q:"Seorang mahasiswa mengirim kritik keras di grup kelas, lalu menghapusnya dua menit kemudian. Sebagian teman sudah membaca dan menangkap layarnya. Peristiwa ini paling menggambarkan prinsip komunikasi …",o:["Komunikasi bersifat irreversible","Komunikasi bersifat nonsekuensial","Komunikasi bukan panasea","Komunikasi terjadi dalam konteks ruang dan waktu"],e:"Pesan yang sudah disampaikan tidak dapat ditarik kembali. Permintaan maaf atau penghapusan memperbaiki hubungan, tetapi tidak menghapus ingatan."},
+{t:"p5",q:"Sebelum meminta perpanjangan tenggat, seorang mahasiswa membayangkan reaksi dosen, lalu memilih kata-kata yang paling sopan. Ia sedang menerapkan prinsip …",o:["Komunikasi melibatkan prediksi peserta komunikasi","Komunikasi adalah proses simbolik","Komunikasi bersifat sistemik","Komunikasi bersifat prosesual"],e:"Kita memperkirakan reaksi lawan bicara sebelum berbicara dan menyesuaikan kata sesuai perkiraan itu."},
+{t:"p5",q:"Pesan yang menyatakan kesimpulan lebih dulu, lalu diikuti alasan dan data pendukung, disebut pesan dengan susunan …",o:["Deduktif","Induktif","Koersif","Informatif"],e:"Deduktif menaruh kesimpulan di awal, induktif di akhir. Informatif dan koersif adalah teknik komunikasi, bukan susunan pesan."},
+{t:"p5",q:"Kalimat “Tolong kerjakan ini” tidak hanya menyampaikan tugas, tetapi juga menunjukkan posisi pembicara terhadap lawan bicaranya. Hal ini menggambarkan prinsip …",o:["Komunikasi punya dimensi isi dan dimensi hubungan","Komunikasi berlangsung dalam berbagai tingkat kesengajaan","Semakin mirip latar belakang, semakin efektif komunikasi","Komunikasi adalah proses simbolik"],e:"Setiap pesan membawa isi (tugasnya) sekaligus pernyataan tentang hubungan kedua pihak."},
+{t:"p5",q:"Kampanye keselamatan berkendara di kampus bertujuan membujuk mahasiswa mengubah perilaku tanpa paksaan. Ditinjau dari teknik komunikasi, kampanye ini bersifat …",o:["Persuasif","Informatif","Koersif","Instruktif"],e:"Teknik komunikasi menunjuk cara pesan disampaikan. Membujuk tanpa paksaan adalah ciri persuasif."},
+{t:"p5",q:"Dua mahasiswa yang bahasanya, pengalamannya, dan nilai hidupnya mirip biasanya lebih mudah saling memahami. Hal ini sesuai prinsip …",o:["Semakin mirip latar belakang sosial-budaya, semakin efektif komunikasi","Komunikasi bersifat nonsekuensial","Komunikasi bersifat irreversible","Komunikasi bukan panasea untuk menyelesaikan berbagai masalah"],e:"Kesamaan bahasa, pengalaman, dan nilai memperluas irisan pemahaman, meskipun tidak pernah sama persis."},
+{t:"p5",q:"Model komunikasi sering menggambar pengirim lalu penerima secara berurutan. Menurut prinsip nonsekuensial, kenyataannya komunikasi …",o:["Berlangsung timbal balik dan bersamaan","Selalu berurutan dan satu arah","Berhenti begitu pesan terkirim","Hanya dilakukan oleh pengirim, sedangkan penerima pasif"],e:"Meski digambarkan berurutan dalam model, komunikasi sesungguhnya timbal balik dan bersamaan."},
+{t:"p5",q:"Menurut modul, mengapa manusia rentan pada kekeliruan makna ketika berkomunikasi?",o:["Karena lambang tidak pernah persis sama dengan kenyataan yang diwakilinya","Karena manusia tidak mampu membicarakan hal yang tidak ada di hadapannya","Karena semua komunikasi dilakukan dengan sengaja","Karena bahasa tidak memiliki aturan sama sekali"],e:"Manusia berkomunikasi dengan lambang. Kemampuan itu memungkinkan kita membahas masa lalu dan gagasan abstrak, tetapi selalu ada jarak antara lambang dan kenyataan."},
+
+{t:"p6",q:"Dalam kuliah, nada suara dosen yang meninggi ditafsirkan mahasiswa sebagai penegasan, bukan kemarahan. Proses ini berada pada tahap persepsi …",o:["Interpretasi","Sensasi","Atensi","Atribusi"],e:"Interpretasi adalah tahap ketika rangsangan terpilih diberi makna berdasarkan pengalaman."},
+{t:"p6",q:"Ketua kelompok menyimpulkan Rani “tidak niat bekerja” karena kameranya mati saat rapat daring. Ternyata Rani rapat dari tempat kerja paruh waktunya. Kekeliruan persepsi yang terjadi adalah …",o:["Kesalahan atribusi","Efek halo","Stereotip","Gegar budaya"],e:"Ketua keliru menyimpulkan penyebab perilaku (niat pribadi), padahal penyebabnya situasi (Rani sedang bekerja)."},
+{t:"p6",q:"Persepsi sosial lebih berisiko keliru dibanding persepsi terhadap objek terutama karena …",o:["Yang dipersepsi mencakup motif, niat, dan perasaan yang tidak dapat diamati langsung","Manusia dipersepsi dengan alat indera yang berbeda dari benda","Persepsi sosial tidak melewati tahap atensi","Manusia lebih tetap dan tidak berubah dibanding benda"],e:"Dalam persepsi sosial kita menduga hal yang tidak tampak, dan sasarannya berubah-ubah serta menyadari persepsi kita."},
+{t:"p6",q:"Manakah pernyataan berikut yang merupakan penilaian, bukan pengamatan?",o:["“Ia tidak peduli pada kelompok ini.”","“Ia tidak membalas pesan saya sejak pagi.”","“Ia datang rapat pukul 10.15, rapat dimulai pukul 10.00.”","“Kamera Rani mati selama rapat.”"],e:"Pengamatan hanya menyebut apa yang terlihat atau terjadi. “Tidak peduli” adalah kesimpulan tentang niat yang tidak dapat diamati langsung."},
+{t:"p6",q:"Seorang pembicara tampil menarik dan ramah, lalu audiens menganggap semua gagasannya pasti benar tanpa memeriksanya. Kekeliruan persepsi ini disebut …",o:["Efek halo","Stereotip","Prasangka","Gegar budaya"],e:"Efek halo: kesan menyeluruh yang menyenangkan membuat semua sifat orang dinilai sama baiknya."},
+{t:"p6",q:"Sikap negatif terhadap kelompok tertentu yang bertahan meski sudah ada bukti sebaliknya disebut …",o:["Prasangka","Efek halo","Kesalahan atribusi","Gegar budaya"],e:"Ciri khas prasangka adalah bertahan meski ada bukti yang berlawanan."},
+{t:"p6",q:"Seorang mahasiswa perantau kebingungan dan tertekan karena sulit menafsirkan gaya bicara serta kebiasaan di daerah barunya. Kondisi ini disebut …",o:["Gegar budaya","Prasangka","Stereotip","Efek halo"],e:"Gegar budaya adalah kebingungan dan tekanan saat memasuki lingkungan budaya yang asing."},
+{t:"p6",q:"Menurut Deddy Mulyana, tiga tahap persepsi yang benar secara berurutan adalah …",o:["Seleksi, organisasi, interpretasi","Interpretasi, seleksi, organisasi","Organisasi, seleksi, interpretasi","Seleksi, interpretasi, organisasi"],e:"Persepsi berlangsung dalam tiga tahap: rangsangan dipilih (seleksi), ditata menjadi satu pola yang utuh (organisasi), lalu diberi makna (interpretasi)."},
+
+{t:"p10",q:"Sebuah kampanye menakut-nakuti khalayak secara berlebihan sehingga khalayak justru menghindari pesannya. Jenis imbauan pesan yang bermasalah di sini adalah imbauan …",o:["Takut","Rasional","Ganjaran","Motivasional"],e:"Imbauan takut yang terlalu keras dapat membuat khalayak menghindari pesan. Pilihan imbauan harus disesuaikan dengan khalayak."},
+{t:"p10",q:"Mengulang inti ucapan lawan bicara dengan kalimat sendiri sebelum menanggapi merupakan latihan untuk mengatasi kebiasaan …",o:["Mendengarkan untuk menjawab, bukan untuk memahami","Berbicara terlalu cepat","Memakai jargon teknis","Menghindari kontak mata"],e:"Mengulang inti ucapan memaksa kita memahami lebih dulu sebelum menyusun tanggapan."},
+{t:"p10",q:"Ukuran keberhasilan komunikasi persuasif, berbeda dari komunikasi antarpribadi, adalah …",o:["Terjadi perubahan yang dikehendaki secara sukarela","Saling pengertian dan hubungan yang terpelihara","Umpan balik yang diberikan segera","Jumlah peserta yang terlibat"],e:"Pada persuasi, keberhasilan dilihat dari perubahan atau peneguhan sikap dan perilaku yang terjadi sukarela. Saling pengertian adalah ukuran komunikasi antarpribadi."},
+{t:"p10",q:"Manakah yang BUKAN ciri komunikasi antarpribadi?",o:["Ditujukan kepada ribuan khalayak tanpa umpan balik segera","Melibatkan sedikit orang","Memungkinkan umpan balik segera","Para pihak saling bergantung"],e:"Komunikasi antarpribadi melibatkan sedikit orang dengan umpan balik segera dan saling bergantung."},
+{t:"p10",q:"Panitia donor darah beralih dari menyebar poster ke mengajak lima teman dekat secara langsung, bercerita pengalaman pribadi, dan mendampingi yang takut jarum. Jumlah pendonor naik tajam. Pendekatan kedua paling kuat memanfaatkan kelebihan komunikasi …",o:["Antarpribadi, karena umpan balik segera dan hubungan saling memengaruhi","Massa, karena pesan sampai ke banyak orang sekaligus","Koersif, karena penerima dipaksa menyetujui","Organisasi, karena pesan melewati saluran resmi"],e:"Mengajak teman dekat secara langsung memungkinkan umpan balik segera, kepercayaan, dan pendampingan. Itu ciri komunikasi antarpribadi, dan hasilnya lebih baik daripada poster yang bernada ancaman."},
+{t:"p10",q:"Tiga sumber daya bujuk klasik yang berasal dari Aristoteles adalah …",o:["Ethos, pathos, dan logos","Sensasi, atensi, dan interpretasi","Keterbukaan, empati, dan dukungan","Deduktif, induktif, dan koersif"],e:"Ethos (kredibilitas), pathos (emosi), dan logos (logika) adalah sumber daya bujuk klasik."},
+{t:"p10",q:"Mahasiswa segan bertanya kepada dosen karena jarak kedudukan di antara mereka. Jenis hambatan ini termasuk hambatan …",o:["Struktural","Psikologis","Semantis","Fisik dan teknis"],e:"Jarak kedudukan yang membuat segan berbicara adalah contoh hambatan struktural."},
+{t:"p10",q:"Manakah yang BUKAN penentu efektivitas komunikasi persuasif menurut modul?",o:["Jumlah kata dalam pesan","Kredibilitas sumber","Kekuatan argumen","Kesesuaian imbauan dengan khalayak"],e:"Efektivitas persuasi ditentukan oleh kredibilitas sumber, kekuatan argumen, kesesuaian imbauan dengan khalayak, dan pemilihan saluran yang tepat."},
+
+{t:"p12",q:"Koordinator lapangan menulis “persiapan berjalan lancar” padahal pendaftar jauh di bawah target karena ketua tidak suka keluhan. Arah aliran informasi dan persoalannya adalah …",o:["Ke atas: bawahan menyaring kabar buruk agar terlihat baik","Ke bawah: pesan menyusut saat melewati banyak tingkat","Horizontal: rivalitas antarbagian menghambat berbagi informasi","Lintas saluran: dianggap melangkahi atasan"],e:"Laporan dari koordinator kepada ketua adalah aliran ke atas, dan masalah khasnya adalah kabar buruk yang disaring."},
+{t:"p12",q:"Jaringan informal atau desas-desus dalam organisasi biasanya menguat ketika …",o:["Informasi resmi terlambat atau tidak jelas","Jumlah anggota organisasi sangat sedikit","Semua pesan disampaikan secara tertulis","Rapat diadakan terlalu sering"],e:"Desas-desus mengisi kekosongan informasi. Cara mengendalikannya adalah mempercepat dan memperjelas informasi resmi."},
+{t:"p12",q:"Pimpinan menerbitkan SOP dan aturan jam kerja untuk seluruh pegawai. Komunikasi ini terutama menjalankan fungsi …",o:["Regulatif","Informatif","Persuasif","Integratif"],e:"Fungsi regulatif menyampaikan aturan, prosedur, dan perintah yang mengatur jalannya organisasi."},
+{t:"p12",q:"Seorang pemimpin membahas keputusan bersama anggotanya sehingga pesan mengalir dua arah. Hasilnya lebih matang, tetapi memerlukan waktu lebih lama. Gaya kepemimpinan ini adalah …",o:["Demokratis","Otoriter","Laissez-faire","Karismatik"],e:"Gaya demokratis membuka komunikasi dua arah dan membahas keputusan bersama. Otoriter menutup masukan dari bawah, laissez-faire membuat koordinasi mudah kacau."},
+{t:"p12",q:"Menurut Pace dan Faules (2015), komunikasi organisasi adalah …",o:["Penciptaan dan pertukaran pesan dalam jaringan hubungan yang saling bergantung untuk mengatasi ketidakpastian","Pertukaran pesan antara dua orang secara tatap muka","Penyampaian pesan satu arah dari pimpinan kepada bawahan","Komunikasi melalui media massa kepada khalayak luas"],e:"Definisi ini menekankan jaringan hubungan yang saling bergantung dan upaya mengatasi ketidakpastian dalam mencapai tujuan."},
+{t:"p12",q:"Dibanding komunikasi kelompok, komunikasi organisasi ditandai oleh …",o:["Hubungan hierarkis serta aturan dan saluran resmi","Hubungan yang selalu setara tanpa aturan","Jumlah peserta yang lebih sedikit","Pesan yang selalu lisan dan tidak terdokumentasi"],e:"Pada organisasi jumlah peserta lebih besar, hubungan hierarkis, ada aturan dan saluran resmi, serta pesan sering tertulis. Karena itu hambatannya juga struktural."},
+{t:"p12",q:"Pimpinan mengajak anggota bekerja dengan sukarela melalui ajakan, bukan semata perintah. Komunikasi ini menjalankan fungsi …",o:["Persuasif","Regulatif","Informatif","Integratif"],e:"Fungsi persuasif menggerakkan anggota dengan ajakan agar bekerja dengan sukarela."},
+{t:"p12",q:"Iklim komunikasi dalam organisasi adalah …",o:["Persepsi anggota tentang apakah organisasi terbuka pada masukan","Jumlah rapat yang diadakan setiap bulan","Gaya yang dipilih pimpinan saat mengambil keputusan","Kumpulan aturan tertulis organisasi"],e:"Iklim komunikasi lebih menentukan daripada gaya kepemimpinan. Iklim yang mendukung ditandai kesediaan pimpinan mendengar kabar buruk, alasan keputusan yang jelas, dan perlakuan setara dalam berbicara."}
+];
+Q.forEach(function(x,i){x.id=i});
+var N=Q.length;
+
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pad(n){return n<10?"0"+n:""+n}
+function fmt(ms){var s=Math.max(0,Math.ceil(ms/1000));return pad(Math.floor(s/60))+":"+pad(s%60)}
+function nilaiOf(b){return Math.round(10+90*b/N)}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var S=null, cur=0, timerId=null, fresh=null;
+function load(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function clearSave(){try{localStorage.removeItem(KEY)}catch(e){}}
+
+function show(id){["start","quiz","result","rekap"].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0)}
+
+/* ---------- Layar mulai ---------- */
+(function(){
+  var h="";for(var k in TOP){h+='<span class="chip"><span aria-hidden="true">'+TOP[k].i+'</span>'+TOP[k].n+'</span>'}
+  $("topicChips").innerHTML=h;
+})();
+
+function newSession(){
+  var order=shuffle(Q.map(function(x){return x.id}));
+  var perm={};Q.forEach(function(x){perm[x.id]=shuffle([0,1,2,3])});
+  S={order:order,perm:perm,ans:{},flag:{},start:Date.now(),end:Date.now()+DUR,done:false,auto:false,fin:0,name:($("nama").value||"").trim(),nim:($("nim").value||"").trim().toUpperCase(),sent:false};
+  save();cur=0;startQuiz();
+}
+function startQuiz(){
+  show("quiz");buildNav();render(false);tick();
+  clearInterval(timerId);timerId=setInterval(tick,250);
+}
+
+/* ---------- Timer ---------- */
+var CIRC=163.36;
+function tick(){
+  if(!S||S.done)return;
+  var left=S.end-Date.now();
+  if(left<=0){finish(true);return}
+  $("tt").textContent=fmt(left);
+  var f=left/DUR;
+  $("ringFg").style.strokeDashoffset=String(CIRC*(1-f));
+  var t=$("timer");t.classList.toggle("warn",left<=5*60000&&left>60000);t.classList.toggle("crit",left<=60000);
+}
+
+/* ---------- Soal ---------- */
+function answered(){var c=0;for(var k in S.ans)c++;return c}
+function render(anim){
+  var qid=S.order[cur],q=Q[qid],tp=TOP[q.t];
+  var card=$("qcard");
+  card.classList.remove("enter");if(anim&&!reduce){void card.offsetWidth;card.classList.add("enter")}
+  $("qBadge").innerHTML='<span aria-hidden="true">'+tp.i+'</span>'+tp.n;$("qBadge").style.background=tp.c;
+  $("qNo").textContent="Soal "+(cur+1)+" dari "+N;
+  $("qText").textContent=q.q;
+  var L=["A","B","C","D"],h="";
+  var a0=S.ans[qid],locked=a0!==undefined;
+  S.perm[qid].forEach(function(orig,di){
+    var sel=a0===orig,cls="opt";
+    if(locked){cls+=" locked"+(orig===0?" right":(sel?" wrong":" dim"));if(fresh===qid&&sel)cls+=" fresh"}
+    var key=locked?(orig===0?"✓":(sel?"✗":L[di])):L[di];
+    h+='<li><button type="button" class="'+cls+'" data-o="'+orig+'" aria-pressed="'+sel+'"><span class="k">'+key+'</span><span class="t"></span></button></li>';
+  });
+  $("opts").innerHTML=h;
+  var bs=$("opts").querySelectorAll(".t");
+  S.perm[qid].forEach(function(orig,di){bs[di].textContent=q.o[orig]});
+  var fb=$("fb");
+  if(locked){fb.hidden=false;fb.className="fb "+(a0===0?"ok":"no");fb.innerHTML="<b></b><span></span>";fb.firstChild.textContent=a0===0?"✓ Benar!":"✗ Kurang tepat. Jawaban yang benar ditandai hijau.";fb.lastChild.textContent=q.e}
+  else fb.hidden=true;
+  fresh=null;
+  $("btnPrev").disabled=cur===0;
+  $("btnNext").textContent=cur===N-1?"Periksa jawaban ✓":"Berikutnya ▶";
+  $("btnFlag").classList.toggle("on",!!S.flag[qid]);
+  $("btnFlag").textContent=S.flag[qid]?"⚑ Ditandai ragu-ragu":"⚑ Ragu-ragu";
+  updateProg();updateNav();
+}
+function updateProg(){
+  var a=answered();
+  $("progTxt").textContent=a+" dari "+N+" terjawab";
+  $("progBar").style.width=(a/N*100)+"%";
+  $("qLabel").textContent=a===N?"Semua terjawab ★":"";
+}
+function buildNav(){
+  var h="";for(var i=0;i<N;i++){h+='<button type="button" class="nb" data-i="'+i+'" aria-label="Soal '+(i+1)+'">'+(i+1)+'</button>'}
+  $("navGrid").innerHTML=h;
+}
+function updateNav(){
+  var bs=$("navGrid").children;
+  for(var i=0;i<N;i++){var id=S.order[i];
+    bs[i].className="nb"+(S.ans[id]!==undefined?" ans":"")+(S.flag[id]?" fl":"")+(i===cur?" cur":"");}
+}
+function go(i){if(i<0||i>=N)return;cur=i;render(true)}
+
+$("opts").addEventListener("click",function(e){
+  var b=e.target.closest(".opt");if(!b||S.done)return;
+  var qid=S.order[cur];if(S.ans[qid]!==undefined)return;
+  S.ans[qid]=parseInt(b.getAttribute("data-o"),10);fresh=qid;save();render(false);
+});
+$("navGrid").addEventListener("click",function(e){var b=e.target.closest(".nb");if(b)go(parseInt(b.getAttribute("data-i"),10))});
+$("btnPrev").addEventListener("click",function(){go(cur-1)});
+$("btnNext").addEventListener("click",function(){if(cur===N-1)askFinish();else go(cur+1)});
+$("btnFlag").addEventListener("click",function(){var id=S.order[cur];if(S.flag[id])delete S.flag[id];else S.flag[id]=1;save();render(false)});
+$("btnFinish").addEventListener("click",askFinish);
+document.addEventListener("keydown",function(e){
+  if($("quiz").hidden||S.done||!$("confirm").hidden)return;
+  if(e.target&&e.target.tagName==="INPUT")return;
+  var k=e.key.toLowerCase(),map={a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(map[k]!==undefined){var bs=$("opts").querySelectorAll(".opt");if(bs[map[k]])bs[map[k]].click()}
+  else if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);
+});
+
+/* ---------- Selesai ---------- */
+function askFinish(){
+  var kosong=N-answered();
+  $("cMsg").textContent=kosong>0?kosong+" soal belum dijawab dan akan dinilai salah. Setelah selesai, kuis ditutup dan tidak bisa dibuka lagi.":"Semua soal sudah dijawab. Setelah selesai, kuis ditutup dan tidak bisa dibuka lagi.";
+  $("confirm").hidden=false;$("cNo").focus();
+}
+$("cNo").addEventListener("click",function(){$("confirm").hidden=true});
+$("cYes").addEventListener("click",function(){$("confirm").hidden=true;finish(false)});
+
+function finish(auto){
+  clearInterval(timerId);
+  $("confirm").hidden=true;
+  if(!S.done){S.done=true;S.auto=!!auto;S.fin=Math.min(Date.now(),S.end);save()}
+  showResult(true);
+}
+function score(){
+  var b=0,s=0,k=0,per={};
+  for(var t in TOP)per[t]={b:0,n:0};
+  Q.forEach(function(q){
+    per[q.t].n++;
+    var a=S.ans[q.id];
+    if(a===undefined)k++;else if(a===0){b++;per[q.t].b++}else s++;
+  });
+  return {b:b,s:s,k:k,per:per};
+}
+function verdictOf(n){
+  if(n>=85)return "Sangat baik ★";if(n>=70)return "Baik ✓";if(n>=55)return "Cukup, pelajari lagi";return "Perlu belajar lagi";
+}
+function showResult(animate){
+  show("result");
+  var r=score(),nl=nilaiOf(r.b);
+  $("closedBanner").hidden=!S.auto;
+  $("rName").textContent=S.name?(S.name+(S.nim?" · NIM "+S.nim:"")):"Hasil kuis";
+  $("verdict").textContent=verdictOf(nl);
+  $("sB").textContent=r.b;$("sS").textContent=r.s;$("sK").textContent=r.k;
+  $("sW").textContent=fmt(Math.max(0,(S.fin||S.end)-S.start)).replace(/^0/,"");
+  var fg=$("bigFg"),C=326.7;
+  var final=C*(1-nl/100);
+  if(reduce||!animate){$("nilai").textContent=nl;fg.style.transition="none";fg.style.strokeDashoffset=final}
+  else{
+    fg.style.strokeDashoffset=C;void fg.getBoundingClientRect();fg.style.strokeDashoffset=final;
+    var t0=performance.now();(function step(t){var p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);$("nilai").textContent=Math.round(nl*e);if(p<1)requestAnimationFrame(step)})(t0);
+    if(nl>=70)confetti();
+  }
+  var h="";
+  for(var k in TOP){var p=r.per[k],pc=Math.round(p.b/p.n*100);
+    h+='<div class="r"><span><span aria-hidden="true">'+TOP[k].i+'</span> '+TOP[k].n+'</span><div class="bar"><i data-w="'+pc+'" style="background:'+TOP[k].c+'"></i></div><span class="v">'+p.b+'/'+p.n+'</span></div>';}
+  $("topicBars").innerHTML=h;
+  setTimeout(function(){var is=$("topicBars").querySelectorAll("i");for(var i=0;i<is.length;i++)is[i].style.width=is[i].getAttribute("data-w")+"%"},60);
+  buildReview("all");
+  if(S.sent){var el=$("sendStatus");el.hidden=false;el.className="send ok";el.textContent="✓ Hasil Anda sudah terkirim ke dosen pengampu.";$("againBox").hidden=true}
+  else sendResult();
+}
+function buildReview(f){
+  var fs=$("filters").querySelectorAll(".btn");for(var i=0;i<fs.length;i++)fs[i].classList.toggle("on",fs[i].getAttribute("data-f")===f);
+  var L=["A","B","C","D"],h="";
+  S.order.forEach(function(qid,idx){
+    var q=Q[qid],a=S.ans[qid],st=a===undefined?"bl":(a===0?"ok":"no");
+    if(f!=="all"&&f!==st)return;
+    var tp=TOP[q.t];
+    h+='<div class="rv '+st+'"><div class="h"><span>Soal '+(idx+1)+'</span><span aria-hidden="true">'+tp.i+'</span><span>'+tp.n+'</span><span class="st">'+(st==="ok"?"✓ Benar":st==="no"?"✗ Salah":"○ Kosong")+'</span></div><p></p><ul>';
+    S.perm[qid].forEach(function(orig,di){
+      var cls=orig===0?"c":(a===orig?"w":"");
+      h+='<li class="'+cls+'" data-q="'+qid+'" data-o="'+orig+'">'+L[di]+'. </li>';
+    });
+    h+='</ul><div class="ex"></div></div>';
+  });
+  var box=$("review");box.innerHTML=h||'<p style="color:var(--muted)">Tidak ada soal pada kategori ini.</p>';
+  var cards=box.querySelectorAll(".rv"),ci=0;
+  S.order.forEach(function(qid){
+    var q=Q[qid],a=S.ans[qid],st=a===undefined?"bl":(a===0?"ok":"no");
+    if(f!=="all"&&f!==st)return;
+    var c=cards[ci++];c.querySelector("p").textContent=q.q;
+    var lis=c.querySelectorAll("li");
+    S.perm[qid].forEach(function(orig,di){lis[di].appendChild(document.createTextNode(q.o[orig]+(orig===0?"  ✓":(a===orig?"  (jawaban Anda)":""))))});
+    c.querySelector(".ex").textContent="Pembahasan: "+q.e;
+  });
+}
+$("filters").addEventListener("click",function(e){var b=e.target.closest(".btn");if(b)buildReview(b.getAttribute("data-f"))});
+$("btnAgain").addEventListener("click",function(){clearSave();S=null;$("cf").hidden=true;$("nama").value="";$("nim").value="";init()});
+
+/* ---------- Confetti ---------- */
+function confetti(){
+  var c=$("cf"),x=c.getContext("2d");c.hidden=false;c.width=innerWidth;c.height=innerHeight;
+  var cols=["#FF5C39","#0E9F8E","#E8A800","#2B6CF0","#D9467A"],P=[];
+  for(var i=0;i<140;i++)P.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,w:6+Math.random()*7,h:10+Math.random()*8,vx:-1.5+Math.random()*3,vy:2+Math.random()*3.5,r:Math.random()*6,vr:-.2+Math.random()*.4,c:cols[i%cols.length]});
+  var t0=performance.now();
+  (function f(t){
+    x.clearRect(0,0,c.width,c.height);
+    P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+    if(t-t0<3800)requestAnimationFrame(f);else{x.clearRect(0,0,c.width,c.height);c.hidden=true}
+  })(t0);
+}
+
+/* ---------- Server (Vercel) dan unduhan ---------- */
+var API="/api/";
+function jfetch(url,opt,ms){
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||10000);opt=opt||{};opt.signal=c.signal;
+  return fetch(url,opt).then(function(r){clearTimeout(t);return r.json().catch(function(){return {}}).then(function(j){j._status=r.status;return j})},function(e){clearTimeout(t);throw e});
+}
+function dlBlob(blob,name){
+  var a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500);return Promise.resolve();
+}
+var capsP=Promise.resolve();
+$("btnRekap").hidden=false;$("dbNote").hidden=true;
+function readyToStart(){
+  var v=($("nim").value||"").trim().toUpperCase(),nm=RMAP[v]||"",m=$("nimMsg");
+  $("nama").value=nm;
+  if(nm){m.hidden=false;m.className="hint good";m.textContent="✓ Terdaftar: "+nm}
+  else if(v.length>=9){m.hidden=false;m.className="hint bad";m.textContent="NIM ini tidak ada di daftar kelas. Periksa lagi, atau hubungi dosen."}
+  else m.hidden=true;
+  $("btnStart").disabled=!nm;return !!nm;
+}
+$("nim").addEventListener("input",readyToStart);
+
+function checkSealed(){
+  var nim=($("nim").value||"").trim().toUpperCase();
+  return jfetch(API+"status?nim="+encodeURIComponent(nim),{},8000).then(function(j){return !!j.submitted}).catch(function(){return false});
+}
+$("btnStart").addEventListener("click",function(){
+  var old=load();
+  if(old&&!old.done&&old.end>Date.now()){S=old;cur=0;for(var i=0;i<N;i++){if(S.ans[S.order[i]]===undefined){cur=i;break}}startQuiz();return}
+  if(!readyToStart())return;
+  $("btnStart").disabled=true;$("btnStart").textContent="Memeriksa…";
+  checkSealed().then(function(sealed){
+    $("btnStart").textContent="Mulai kuis ▶";readyToStart();
+    if(sealed){var n=$("dbNote");n.hidden=false;n.className="note bad";n.textContent="NIM ini sudah mengirim hasil kuis. Kuis hanya dapat dikerjakan satu kali.";return}
+    newSession();
+  });
+});
+
+/* ---------- Kirim hasil ---------- */
+function payload(){
+  var r=score(),per={};for(var k in r.per)per[k]=r.per[k].b;
+  return {nama:S.name,nim:S.nim,nilai:nilaiOf(r.b),benar:r.b,salah:r.s,kosong:r.k,detik:Math.round(Math.max(0,(S.fin||S.end)-S.start)/1000),otomatis:!!S.auto,waktuKirim:Date.now(),perTopik:per};
+}
+function sendResult(){
+  var el=$("sendStatus");el.hidden=false;el.className="send";el.textContent="Mengirim hasil ke dosen…";
+  jfetch(API+"submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload())},12000).then(function(j){
+    if(j._status===200||j._status===409){S.sent=true;save();el.className="send ok";el.textContent=j._status===409?"✓ Hasil untuk NIM ini sudah tercatat di dosen pengampu.":"✓ Hasil Anda sudah terkirim ke dosen pengampu.";$("againBox").hidden=true;return}
+    throw new Error(j.error||"gagal");
+  }).catch(function(){
+    el.className="send err";el.innerHTML="";
+    var t=document.createElement("div");t.textContent="⚠ Hasil belum terkirim. Simpan tangkapan layar nilai ini, lalu coba kirim ulang.";
+    var b=document.createElement("button");b.type="button";b.className="btn";b.textContent="↻ Kirim ulang";b.addEventListener("click",sendResult);
+    el.appendChild(t);el.appendChild(b);
+  });
+}
+
+/* ---------- Rekap dosen ---------- */
+var ROWS=[];
+function fmtDur(sec){return pad(Math.floor(sec/60))+":"+pad(sec%60)}
+var DKEY="";
+function openRekap(){
+  show("rekap");
+  if(DKEY){loadRekap();return}
+  ROWS=[];renderRekap();var m=$("rkMsg");m.hidden=false;m.className="note";m.textContent="Masukkan kata sandi dosen, lalu tekan Buka.";$("rkPdf").disabled=true;
+}
+function loadRekap(){
+  var m=$("rkMsg");
+  if(!DKEY){m.hidden=false;m.className="note";m.textContent="Masukkan kata sandi dosen, lalu tekan Buka.";return}
+  m.hidden=false;m.className="note";m.textContent="Memuat data…";$("rkPdf").disabled=true;
+  jfetch(API+"rekap",{headers:{"x-dosen-key":DKEY}},12000).then(function(j){
+    if(j._status===401){DKEY="";throw new Error("pw")}
+    if(j._status!==200)throw new Error("srv");
+    ROWS=j.rows||[];ROWS.sort(function(a,b){return String(a.nama).localeCompare(String(b.nama),"id")});
+    m.hidden=true;renderRekap();
+  }).catch(function(e){m.className="note bad";m.textContent=e.message==="pw"?"Kata sandi salah.":"Data tidak dapat dimuat. Periksa koneksi lalu coba lagi."});
+}
+function buildView(){
+  var by={};ROWS.forEach(function(r){by[String(r.nim).toUpperCase()]=r});
+  var v=ROSTER.map(function(p){var r=by[p[0]];delete by[p[0]];return r?r:{nim:p[0],nama:p[1],none:true}});
+  Object.keys(by).forEach(function(k){v.push(by[k])});
+  return v;
+}
+function renderRekap(){
+  var q=($("rkSearch").value||"").trim().toLowerCase(),cnt={};
+  ROWS.forEach(function(r){cnt[r.nim]=(cnt[r.nim]||0)+1});
+  var V=buildView(),done=V.filter(function(r){return !r.none});
+  var vis=V.filter(function(r){return !q||String(r.nama).toLowerCase().indexOf(q)>=0||String(r.nim).toLowerCase().indexOf(q)>=0});
+  var nl=done.map(function(r){return r.nilai});
+  var avg=nl.length?Math.round(nl.reduce(function(a,b){return a+b},0)/nl.length*10)/10:0;
+  var st=[["Sudah mengerjakan",done.length+" / "+ROSTER.length],["Belum mengerjakan",V.length-done.length],["Rata-rata",nl.length?avg:"-"],["Tertinggi",nl.length?Math.max.apply(null,nl):"-"],["Terendah",nl.length?Math.min.apply(null,nl):"-"],["Lulus ≥ 70",nl.filter(function(x){return x>=70}).length]];
+  var box=$("rkStats");box.innerHTML="";
+  st.forEach(function(x){var d=document.createElement("div");d.className="stat";var b=document.createElement("b");b.textContent=x[1];var sp=document.createElement("span");sp.textContent=x[0];d.appendChild(b);d.appendChild(sp);box.appendChild(d)});
+  var tb=$("rkBody");tb.innerHTML="";
+  vis.forEach(function(r,i){
+    var tr=document.createElement("tr");if(r.none)tr.className="none";else if(cnt[r.nim]>1)tr.className="dup";
+    var cells=r.none?[V.indexOf(r)+1,r.nim,r.nama,"-","-","-","-","-","Belum mengerjakan"]:[V.indexOf(r)+1,r.nim,r.nama,r.benar,r.salah,r.kosong,fmtDur(r.detik||0),r.nilai,r.otomatis?"Ditutup otomatis":"Selesai"];
+    cells.forEach(function(c,ci){var td=document.createElement("td");if(ci===0||ci>=3&&ci<=5||ci===7)td.className="n";td.textContent=c;if(ci===7&&!r.none)td.style.fontWeight="800";tr.appendChild(td)});
+    tb.appendChild(tr);
+  });
+  if(!vis.length){var tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=9;td.textContent="Tidak ada hasil yang cocok.";tr.appendChild(td);tb.appendChild(tr)}
+  $("rkPdf").disabled=false;
+}
+$("rkSearch").addEventListener("input",renderRekap);
+$("rkReload").addEventListener("click",loadRekap);
+function openKey(){DKEY=($("rkKey").value||"").trim();if(DKEY)loadRekap()}
+$("rkOpen").addEventListener("click",openKey);
+$("rkKey").addEventListener("keydown",function(e){if(e.key==="Enter")openKey()});
+$("rkBack").addEventListener("click",function(){show("start")});
+$("btnRekap").addEventListener("click",openRekap);
+
+function loadScript(u){return new Promise(function(res,rej){var s=document.createElement("script");s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+$("rkPdf").addEventListener("click",function(){
+  var m=$("rkMsg");m.hidden=false;m.className="note";m.textContent="Menyusun PDF…";
+  var base="https://cdnjs.cloudflare.com/ajax/libs/";
+  (window.jspdf?Promise.resolve():loadScript(base+"jspdf/2.5.1/jspdf.umd.min.js")).then(function(){
+    return window.jspdf.jsPDF.API.autoTable?null:loadScript(base+"jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js");
+  }).then(function(){
+    var doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"});
+    var tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+    doc.setFont("helvetica","bold");doc.setFontSize(15);doc.text("Rekap Nilai Kuis Pengantar Ilmu Komunikasi",40,48);
+    doc.setFont("helvetica","normal");doc.setFontSize(10);
+    doc.text("Program Studi Ilmu Komunikasi, Universitas Dian Nusantara",40,66);
+    doc.text("Dosen pengampu: Muhammad Rosyid, M.I.Kom",40,80);
+    doc.text("Dicetak: "+tgl+"  |  40 soal, 45 menit, nilai 10 sampai 100. Mahasiswa yang belum mengerjakan ditandai tanda strip.",40,94);
+    var V=buildView(),done=V.filter(function(r){return !r.none}),nl=done.map(function(r){return r.nilai}),avg=nl.length?(nl.reduce(function(a,b){return a+b},0)/nl.length).toFixed(1):"-";
+    doc.text("Sudah mengerjakan: "+done.length+" dari "+ROSTER.length+"   Belum: "+(V.length-done.length)+"   Rata-rata: "+avg+"   Tertinggi: "+(nl.length?Math.max.apply(null,nl):"-")+"   Terendah: "+(nl.length?Math.min.apply(null,nl):"-"),40,112);
+    var cnt={};ROWS.forEach(function(r){cnt[r.nim]=(cnt[r.nim]||0)+1});
+    doc.autoTable({startY:126,head:[["No","NIM","Nama","Benar","Salah","Kosong","Waktu","Nilai","Status"]],
+      body:V.map(function(r,i){return r.none?[i+1,r.nim,r.nama,"-","-","-","-","-","Belum mengerjakan"]:[i+1,r.nim+(cnt[r.nim]>1?" (ganda)":""),r.nama,r.benar,r.salah,r.kosong,fmtDur(r.detik||0),r.nilai,r.otomatis?"Ditutup otomatis":"Selesai"]}),
+      styles:{fontSize:8.5,cellPadding:3.5},headStyles:{fillColor:[15,27,51]},
+      columnStyles:{0:{halign:"right",cellWidth:24},3:{halign:"right"},4:{halign:"right"},5:{halign:"right"},7:{halign:"right",fontStyle:"bold"}},
+      didParseCell:function(d){if(d.section==="body"&&V[d.row.index]&&V[d.row.index].none)d.cell.styles.textColor=[140,140,140]},
+      margin:{left:40,right:40}});
+    var blob=doc.output("blob");
+    return dlBlob(blob,"Rekap Nilai Kuis Pengantar Ilmu Komunikasi.pdf").then(function(){m.className="note";m.textContent="PDF disimpan."});
+  }).catch(function(){m.className="note bad";m.textContent="PDF gagal dibuat atau unduhan dibatalkan. Anda dapat meminta Claude membuat PDF rekap dari data ini."});
+});
+
+/* ---------- PDF hasil mahasiswa ---------- */
+function pclean(t){return String(t).replace(/≥/g,">=").replace(/÷/g,"/").replace(/[^\x20-\x7E -ÿ‘’“”…–—]/g,"")}
+function studentPdf(){
+  var J=window.jspdf.jsPDF,doc=new J({unit:"pt",format:"a4"});
+  var W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=48,TW=W-2*M,y=M,LH=13;
+  var r=score(),nl=nilaiOf(r.b),L=["A","B","C","D"];
+  function need(h){if(y+h>H-M){doc.addPage();y=M}}
+  function para(text,size,style,color,indent){
+    doc.setFont("helvetica",style);doc.setFontSize(size);doc.setTextColor(color[0],color[1],color[2]);
+    var lines=doc.splitTextToSize(pclean(text),TW-(indent||0));
+    lines.forEach(function(ln){need(LH);doc.text(ln,M+(indent||0),y);y+=LH});
+  }
+  doc.setFont("helvetica","bold");doc.setFontSize(17);doc.text("Hasil Kuis Pengantar Ilmu Komunikasi",M,y);y+=20;
+  doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(90,90,90);
+  doc.text("Dosen pengampu: Muhammad Rosyid, M.I.Kom | Ilmu Komunikasi, Universitas Dian Nusantara",M,y);y+=26;
+  doc.setTextColor(0,0,0);doc.setFont("helvetica","bold");doc.setFontSize(13);doc.text(pclean(S.name||""),M,y);y+=16;
+  doc.setFont("helvetica","normal");doc.setFontSize(11);doc.text("NIM: "+(S.nim||""),M,y);y+=40;
+  doc.setFont("helvetica","bold");doc.setFontSize(48);doc.text(String(nl),M,y);
+  doc.setFont("helvetica","normal");doc.setFontSize(12);doc.text("dari 100",M+(nl>=100?100:nl>=10?70:50),y);y+=26;
+  doc.setFontSize(11);doc.text("Benar: "+r.b+"    Salah: "+r.s+"    Kosong: "+r.k+"    Waktu: "+fmt(Math.max(0,(S.fin||S.end)-S.start)),M,y);y+=16;
+  if(S.auto){doc.text("Kuis ditutup otomatis karena waktu habis.",M,y);y+=16}
+  y+=10;doc.setFont("helvetica","bold");doc.text("Skor per topik",M,y);y+=16;doc.setFont("helvetica","normal");
+  for(var k in TOP){doc.text(pclean(TOP[k].n),M,y);doc.text(r.per[k].b+" / "+r.per[k].n,M+260,y);y+=15}
+  y+=12;para("Pembahasan semua soal, sesuai urutan yang Anda kerjakan. Soal yang salah atau kosong sebaiknya dipelajari ulang lebih dulu.",10,"italic",[90,90,90]);y+=6;
+  S.order.forEach(function(qid,idx){
+    var q=Q[qid],a=S.ans[qid],st=a===undefined?"KOSONG":(a===0?"BENAR":"SALAH");
+    var col=a===0?[18,144,111]:(a===undefined?[160,110,0]:[214,51,74]);
+    need(60);y+=8;
+    doc.setDrawColor(200,205,215);doc.line(M,y-9,W-M,y-9);
+    para((idx+1)+". ["+st+"]  "+TOP[q.t].n,9.5,"bold",col);
+    para(q.q,10.5,"bold",[15,27,51]);
+    S.perm[qid].forEach(function(orig,di){
+      var tag=orig===0?"   [kunci]":(a===orig?"   [jawaban Anda]":"");
+      var c=orig===0?[18,144,111]:(a===orig?[214,51,74]:[60,60,60]);
+      para(L[di]+". "+q.o[orig]+tag,10,(orig===0||a===orig)?"bold":"normal",c,12);
+    });
+    para("Pembahasan: "+q.e,9.5,"italic",[90,90,90],12);
+  });
+  var pc=doc.getNumberOfPages();
+  for(var p=1;p<=pc;p++){doc.setPage(p);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(130,130,130);doc.text("Halaman "+p+" dari "+pc,W-M,H-22,{align:"right"})}
+  return doc;
+}
+$("btnMyPdf").addEventListener("click",function(){
+  var b=$("btnMyPdf"),m=$("myPdfMsg"),old=b.textContent;
+  b.disabled=true;b.textContent="Menyiapkan PDF…";
+  var base="https://cdnjs.cloudflare.com/ajax/libs/";
+  (window.jspdf?Promise.resolve():loadScript(base+"jspdf/2.5.1/jspdf.umd.min.js")).then(function(){
+    var doc=studentPdf();
+    return dlBlob(doc.output("blob"),"Hasil Kuis "+(S.nim||"mahasiswa")+".pdf").then(function(){m.style.color="var(--good)";m.textContent="✓ PDF disimpan."});
+  }).catch(function(){m.style.color="var(--bad)";m.textContent="PDF gagal dibuat atau unduhan dibatalkan. Coba lagi."}).then(function(){b.disabled=false;b.textContent=old});
+});
+
+function init(){
+  S=load();
+  if(S){
+    if(!S.done&&S.end<=Date.now()){S.done=true;S.auto=true;S.fin=S.end;save()}
+    if(S.done){showResult(false);return}
+    var left=S.end-Date.now();
+    $("resumeBox").hidden=false;
+    $("resumeBox").innerHTML="<b>Kuis sedang berjalan.</b> Sisa waktu "+fmt(left)+", "+answered()+" soal sudah dijawab. Tekan tombol mulai untuk melanjutkan.";
+    $("btnStart").textContent="Lanjutkan kuis ▶";
+    $("nama").value=S.name||"";$("nim").value=S.nim||"";
+    $("btnStart").disabled=false;
+    show("start");
+  }else{
+    $("resumeBox").hidden=true;$("btnStart").textContent="Mulai kuis ▶";readyToStart();show("start");
+  }
+}
+init();
+})();
+</script>
+</body>
+</html>
