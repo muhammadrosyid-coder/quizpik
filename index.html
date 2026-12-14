@@ -329,6 +329,11 @@ table.rk tr.dup td:nth-child(2){color:var(--bad);font-weight:700}
       <button class="btn" id="rkBack" type="button">◀ Kembali</button>
     </div>
     <div id="rkMsg" class="note" hidden></div>
+    <details class="note" id="rkManual" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">Terima hasil lewat kode (cadangan jika server bermasalah)</summary>
+      <p style="margin:8px 0">Mahasiswa mengirim kode berawalan <b>KUIS1.</b> lewat WhatsApp. Tempel semuanya di sini, boleh langsung satu chat penuh.</p>
+      <textarea id="rkPaste" rows="4" style="width:100%" aria-label="Tempel kode hasil" placeholder="Tempel kode hasil di sini"></textarea>
+      <div style="margin-top:8px"><button class="btn primary" id="rkAdd" type="button">Tambahkan ke rekap</button> <button class="btn" id="rkClear" type="button">Hapus data kode</button> <span id="rkAddMsg"></span></div>
+    </details>
     <div class="tw"><table class="rk"><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Waktu</th><th>Nilai</th><th>Status</th></tr></thead><tbody id="rkBody"></tbody></table></div>
   </div>
 </section>
@@ -639,6 +644,41 @@ $("btnStart").addEventListener("click",function(){
   });
 });
 
+
+/* ---------- Kode hasil (cadangan) ---------- */
+function hash4(t){var h=7;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return ("0000"+(h%65536).toString(16)).slice(-4)}
+function makeCode(){
+  var p=payload(),o={n:p.nim,b:p.benar,s:p.salah,k:p.kosong,t:p.detik,a:p.otomatis?1:0,p:p.perTopik};
+  var b=btoa(JSON.stringify(o)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  return "KUIS1."+b+"."+hash4(b);
+}
+function copyText(t,done){
+  function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a);done()}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb)}else fb();
+}
+var MANKEY="kuis-manual-v1";
+function loadMan(){try{return JSON.parse(localStorage.getItem(MANKEY)||"{}")}catch(e){return {}}}
+function saveMan(m){try{localStorage.setItem(MANKEY,JSON.stringify(m))}catch(e){}}
+function parseCodes(text){
+  var re=/KUIS1\.([A-Za-z0-9_-]+)\.([0-9a-f]{4})/g,m,ok=0,bad=0,man=loadMan();
+  while((m=re.exec(text))){
+    try{
+      if(hash4(m[1])!==m[2])throw 0;
+      var o=JSON.parse(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")));
+      var nim=String(o.n).toUpperCase();
+      if(!RMAP[nim]||!(o.b>=0&&o.s>=0&&o.k>=0&&o.b+o.s+o.k===40))throw 0;
+      man[nim]={nim:nim,nama:RMAP[nim],benar:o.b,salah:o.s,kosong:o.k,nilai:nilaiOf(o.b),detik:o.t||0,otomatis:!!o.a,perTopik:o.p||{}};ok++;
+    }catch(e){bad++}
+  }
+  saveMan(man);return {ok:ok,bad:bad};
+}
+function allRows(){
+  var have={};ROWS.forEach(function(r){have[String(r.nim).toUpperCase()]=1});
+  var man=loadMan(),out=ROWS.slice();
+  Object.keys(man).forEach(function(k){if(!have[k])out.push(man[k])});
+  return out;
+}
+
 /* ---------- Kirim hasil ---------- */
 function payload(){
   var r=score(),per={};for(var k in r.per)per[k]=r.per[k].b;
@@ -646,14 +686,23 @@ function payload(){
 }
 function sendResult(){
   var el=$("sendStatus");el.hidden=false;el.className="send";el.textContent="Mengirim hasil ke dosen…";
-  jfetch(API+"submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload())},12000).then(function(j){
+  jfetch(API+"submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload())},15000).then(function(j){
     if(j._status===200||j._status===409){S.sent=true;save();el.className="send ok";el.textContent=j._status===409?"✓ Hasil untuk NIM ini sudah tercatat di dosen pengampu.":"✓ Hasil Anda sudah terkirim ke dosen pengampu.";$("againBox").hidden=true;return}
-    throw new Error(j.error||"gagal");
-  }).catch(function(){
+    throw new Error(j.error||("HTTP "+j._status));
+  }).catch(function(e){
+    var why=String(e&&e.message||"gagal");
+    var hint=/storage-not-configured/.test(why)?"Penyimpanan di server belum disiapkan. Hubungi dosen.":/^nim$/.test(why)?"NIM tidak ada di daftar kelas.":/abort|fetch|network/i.test(why)?"Koneksi internet bermasalah.":"Server sedang bermasalah.";
     el.className="send err";el.innerHTML="";
-    var t=document.createElement("div");t.textContent="⚠ Hasil belum terkirim. Simpan tangkapan layar nilai ini, lalu coba kirim ulang.";
+    var t=document.createElement("div");t.textContent="⚠ Hasil belum terkirim. "+hint+" Tekan Kirim ulang. Jika tetap gagal, unduh PDF hasil di bawah dan kirim ke dosen pengampu. (Kode: "+why+")";
     var b=document.createElement("button");b.type="button";b.className="btn";b.textContent="↻ Kirim ulang";b.addEventListener("click",sendResult);
     el.appendChild(t);el.appendChild(b);
+    var code=makeCode();
+    var box=document.createElement("div");box.style.marginTop="10px";
+    var h=document.createElement("div");h.style.fontWeight="700";h.textContent="Cara lain: salin kode hasil ini, lalu kirim ke dosen lewat WhatsApp.";
+    var ta=document.createElement("textarea");ta.readOnly=true;ta.rows=3;ta.style.width="100%";ta.value=code;ta.setAttribute("aria-label","Kode hasil");
+    var c=document.createElement("button");c.type="button";c.className="btn primary";c.textContent="Salin kode hasil";
+    c.addEventListener("click",function(){copyText(code,function(){c.textContent="✓ Kode tersalin"})});
+    box.appendChild(h);box.appendChild(ta);box.appendChild(c);el.appendChild(box);
   });
 }
 
@@ -675,10 +724,10 @@ function loadRekap(){
     if(j._status!==200)throw new Error("srv");
     ROWS=j.rows||[];ROWS.sort(function(a,b){return String(a.nama).localeCompare(String(b.nama),"id")});
     m.hidden=true;renderRekap();
-  }).catch(function(e){m.className="note bad";m.textContent=e.message==="pw"?"Kata sandi salah.":"Data tidak dapat dimuat. Periksa koneksi lalu coba lagi."});
+  }).catch(function(e){m.className="note bad";m.textContent=e.message==="pw"?"Kata sandi salah.":"Data dari server tidak dapat dimuat. Gunakan kotak \"Terima hasil lewat kode\" di bawah, atau coba lagi nanti.";ROWS=[];renderRekap()});
 }
 function buildView(){
-  var by={};ROWS.forEach(function(r){by[String(r.nim).toUpperCase()]=r});
+  var by={};allRows().forEach(function(r){by[String(r.nim).toUpperCase()]=r});
   var v=ROSTER.map(function(p){var r=by[p[0]];delete by[p[0]];return r?r:{nim:p[0],nama:p[1],none:true}});
   Object.keys(by).forEach(function(k){v.push(by[k])});
   return v;
@@ -703,6 +752,8 @@ function renderRekap(){
   if(!vis.length){var tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=9;td.textContent="Tidak ada hasil yang cocok.";tr.appendChild(td);tb.appendChild(tr)}
   $("rkPdf").disabled=false;
 }
+$("rkAdd").addEventListener("click",function(){var r=parseCodes($("rkPaste").value||""),m=$("rkAddMsg");m.textContent=r.ok+" kode masuk"+(r.bad?", "+r.bad+" kode tidak valid":"")+".";if(r.ok)$("rkPaste").value="";renderRekap()});
+$("rkClear").addEventListener("click",function(){if(confirm("Hapus semua data dari kode di peramban ini?")){saveMan({});$("rkAddMsg").textContent="Data kode dihapus.";renderRekap()}});
 $("rkSearch").addEventListener("input",renderRekap);
 $("rkReload").addEventListener("click",loadRekap);
 function openKey(){DKEY=($("rkKey").value||"").trim();if(DKEY)loadRekap()}

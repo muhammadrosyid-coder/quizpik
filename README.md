@@ -12,6 +12,14 @@ Situs statis (`index.html`) ditambah tiga fungsi server kecil di folder `api/` u
 4. Di **Settings > Environment Variables**, tambahkan `DOSEN_KEY` berisi kata sandi dosen pilihan Anda.
 5. **Deployments > Redeploy** agar variabel berlaku.
 
+## Memeriksa pemasangan
+
+Buka `https://ALAMAT-SITUS-ANDA/api/health` di peramban. Hasil yang benar:
+`storageVariables: true`, `dosenKey: true`, `storageConnection: "ok"`.
+- `storageVariables: false` berarti database Upstash belum terhubung ke proyek, atau Anda belum Redeploy sesudah menghubungkannya.
+- `dosenKey: false` berarti variabel `DOSEN_KEY` belum diisi atau belum Redeploy.
+- `storageConnection: "gagal: ..."` berarti variabel ada tetapi salah. Hubungkan ulang database dari tab Storage.
+
 ## Cara pakai
 
 - Mahasiswa membuka alamat situs, mengetik NIM (nama terisi otomatis), lalu mengerjakan. Satu NIM hanya bisa mengirim hasil satu kali.
@@ -33,3 +41,12 @@ Hapus data NIM itu dari Upstash: buka database di Vercel, pilih **Data Browser**
 - Soal dan kunci jawaban ada di `index.html`, jadi mahasiswa yang paham teknis bisa melihatnya lewat kode sumber.
 - Skor dihitung di peramban mahasiswa. Server memeriksa NIM, menghitung ulang nilai dari jumlah benar, dan mengambil nama dari daftar kelas, tetapi tidak bisa memastikan jumlah benar itu jujur.
 - Siapa pun yang tahu NIM teman bisa mengerjakan atas nama temannya, karena tidak ada login.
+
+## Jika server bermasalah: terima hasil lewat kode
+
+Jika pengiriman gagal, layar mahasiswa menampilkan kode berawalan `KUIS1.` dengan tombol "Salin kode hasil".
+Mahasiswa mengirim kode itu lewat WhatsApp. Di halaman Rekap, buka kotak "Terima hasil lewat kode", tempel
+semua chat sekaligus, lalu tekan "Tambahkan ke rekap". Nilai dihitung ulang dan nama diambil dari daftar kelas.
+Data kode tersimpan di peramban dosen. Catatan: kode tidak tahan pemalsuan, jadi cocokkan dengan PDF hasil jika perlu.
+Hasil yang sudah selesai tetap tersimpan di peramban mahasiswa. Setelah server beres, mahasiswa membuka halaman yang
+sama di peramban yang sama dan menekan "Kirim ulang".
