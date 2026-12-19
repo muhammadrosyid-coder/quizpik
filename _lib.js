@@ -30,4 +30,4 @@ async function redis(cmd) {
   return j.result;
 }
 
-module.exports = { redis, roster, storage, HASH: "sbc:hasil" };
+module.exports = { redis, roster, storage, HASH: "sbc-cibubur:hasil" };

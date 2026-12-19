@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
   if (url && token) {
     try {
       out.storageConnection = (await redis(["PING"])) === "PONG" ? "ok" : "jawaban tidak terduga";
-      out.jumlahHasilTersimpan = await redis(["HLEN", "sbc:hasil"]);
+      out.jumlahHasilTersimpan = await redis(["HLEN", "sbc-cibubur:hasil"]);
     } catch (e) {
       out.storageConnection = "gagal: " + String(e.message || e);
     }

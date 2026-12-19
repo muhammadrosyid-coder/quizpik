@@ -1,6 +1,6 @@
 const { redis, roster, HASH } = require("./_lib");
 
-const TOPICS = ["dasar", "p5", "p6", "p10", "p12"];
+const TOPICS = ["p1", "p2", "aw", "pk", "poem", "dig"];
 const num = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v)) || 0));
 const valid = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 
@@ -19,7 +19,7 @@ module.exports = async (req, res) => {
   const benar = b.benar, salah = b.salah, kosong = b.kosong;
 
   const perTopik = {};
-  TOPICS.forEach((k) => { perTopik[k] = num(b.perTopik && b.perTopik[k], 8); });
+  TOPICS.forEach((k) => { perTopik[k] = num(b.perTopik && b.perTopik[k], 10); });
 
   const rec = {
     nim,
