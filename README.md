@@ -1,4 +1,4 @@
-# Kuis Pengantar Ilmu Komunikasi
+# Kuis Strategy Brand Communication
 
 Kuis 40 soal pilihan ganda, 45 menit, nilai 10 sampai 100. Dosen pengampu: Muhammad Rosyid, M.I.Kom.
 Situs statis (`index.html`) ditambah tiga fungsi server kecil di folder `api/` untuk menyimpan dan membaca nilai.
@@ -34,7 +34,7 @@ Daftar NIM dan nama ada di dua tempat yang harus sama:
 
 ## Mengizinkan mahasiswa mengulang
 
-Hapus data NIM itu dari Upstash: buka database di Vercel, pilih **Data Browser**, buka kunci `kuis:hasil`, hapus field berisi NIM tersebut.
+Hapus data NIM itu dari Upstash: buka database di Vercel, pilih **Data Browser**, buka kunci `sbc:hasil`, hapus field berisi NIM tersebut.
 
 ## Batasan
 
